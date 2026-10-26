@@ -105,6 +105,16 @@ export const portfolioData: PortfolioData = {
       highlight: true
     },
     {
+      id: "bilbotrans",
+      name: "BilboTrans",
+      technologies: ["Next.js", "React", "TypeScript", "PWA", "Vercel", "Open API Metro Bilbao"],
+      repoUrl: "https://github.com/ikeralvis/bilbotrans",
+      demoUrl: "https://bilbotrans.vercel.app/",
+      image: "/projects/bilbotrans-home.png",
+      featured: true,
+      inDevelopment: true
+    },
+    {
       id: "studiotools",
       name: "StudioTools",
       technologies: ["React", "Vite", "Firebase", "Tailwind CSS", "Lucide React"],
@@ -135,15 +145,6 @@ export const portfolioData: PortfolioData = {
       name: "Waytro",
       technologies: ["Next.js", "React", "TypeScript", "PostgreSQL (Neon)"],
       image: "/projects/waytro.png",
-      inDevelopment: true
-    },
-    {
-      id: "bilbotrans",
-      name: "BilboTrans",
-      technologies: ["Next.js", "React", "TypeScript"],
-      repoUrl: "https://github.com/ikeralvis/bilbotrans",
-      demoUrl: "https://bilbotrans.vercel.app/",
-      image: "/projects/bilbotrans.png",
       inDevelopment: true
     },
     {

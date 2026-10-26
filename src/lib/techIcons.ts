@@ -26,6 +26,8 @@ import {
   SiGoogle,
   SiAstro,
   SiNetlify,
+  SiVercel,
+  SiMetro,
 } from 'react-icons/si';
 import { FaJava, FaHtml5, FaCss3Alt, FaJsSquare } from 'react-icons/fa';
 import { TrendingUp } from 'lucide-react';
@@ -73,6 +75,8 @@ export const techIcons: TechIconMap = {
   'Supabase': { icon: SiSupabase, color: '#3ECF8E' },
   'Google OAuth': { icon: SiGoogle, color: '#4285F4' },
   'Astro': { icon: SiAstro, color: '#BC52EE' },
+  'Vercel': { icon: SiVercel, color: '#71717a' },
+  'Open API Metro Bilbao': { icon: SiMetro, color: '#E4472B' },
   'Netlify': { icon: SiNetlify, color: '#00C7B7' },
 
   // Tools

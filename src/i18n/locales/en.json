@@ -106,6 +106,9 @@
         "inDevelopment": "In development",
         "noResults": "No projects with this technology",
         "items": {
+            "bilbotrans": {
+                "description": "PWA for Bilbao Metro: origin-destination trip search, timetables, stop map, incident alerts and home widgets showing live info for your favorite stops. Built on the Metro Bilbao Open API, with more transport networks coming."
+            },
             "tankgo": {
                 "description": "Cloud-native platform to compare real-time fuel prices, featuring an optimal-stop recommendation system for road trips, a voice agent, and 7-day price forecasting. Monorepo architecture deployed on Google Cloud."
             },
@@ -120,9 +123,6 @@
             },
             "waytro": {
                 "description": "Trip management app: itineraries, map, routes and planning in one place. Next.js with a Neon database."
-            },
-            "bilbotrans": {
-                "description": "Real-time view of the Bilbao Metro, with Bizkaibus integration planned."
             },
             "blogs": {
                 "description": "Personal blogs built with Astro and deployed on Netlify."

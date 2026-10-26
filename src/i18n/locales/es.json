@@ -106,6 +106,9 @@
         "inDevelopment": "En desarrollo",
         "noResults": "No hay proyectos con esta tecnología",
         "items": {
+            "bilbotrans": {
+                "description": "PWA para consultar el Metro Bilbao: búsqueda de trayecto origen-destino, horarios, mapa de paradas, alertas de incidencias y widgets en la home con la información de tus paradas favoritas. Usa la Open API de Metro Bilbao y se irán sumando más transportes."
+            },
             "tankgo": {
                 "description": "Plataforma cloud-native para comparar precios de carburante en tiempo real, con un sistema de recomendación de parada óptima en ruta, agente de voz y predicción de precios a 7 días vista. Arquitectura de monorepo desplegada en Google Cloud."
             },
@@ -120,9 +123,6 @@
             },
             "waytro": {
                 "description": "App para gestionar viajes: itinerarios, mapa, rutas y planificación en un solo lugar. Next.js con base de datos en Neon."
-            },
-            "bilbotrans": {
-                "description": "Consulta en tiempo real del Metro Bilbao, con integración futura de Bizkaibus."
             },
             "blogs": {
                 "description": "Blogs personales construidos con Astro y desplegados en Netlify."
