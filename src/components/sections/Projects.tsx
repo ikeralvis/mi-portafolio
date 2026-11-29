@@ -1,341 +1,153 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { ExternalLink, Code2, Star, Trophy } from 'lucide-react';
-import { portfolioData } from '@/data/portfolio';
-import { useState } from 'react';
-import { getIconForTech } from '@/lib/techIcons';
 import Image from 'next/image';
-import { easeVercel, fadeInUp, fadeInItem, staggerContainer, viewportOnce } from '@/lib/motion';
-import { handleSpotlightMove } from '@/lib/spotlight';
+import { ArrowUpRight, Code2 } from 'lucide-react';
+import { portfolioData } from '@/data/portfolio';
+import { getIconForTech } from '@/lib/techIcons';
+import Reveal from '@/components/Reveal';
+
+type Project = (typeof portfolioData.projects)[number];
+
+function TechList({ items, limit }: { items: string[]; limit?: number }) {
+  const shown = limit ? items.slice(0, limit) : items;
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-2">
+      {shown.map((tech) => {
+        const data = getIconForTech(tech);
+        const Icon = data?.icon;
+        return (
+          <li key={tech} className="flex items-center gap-1.5">
+            {Icon && <Icon aria-hidden className="h-3.5 w-3.5" style={{ color: data.color }} />}
+            {tech}
+          </li>
+        );
+      })}
+      {limit && items.length > limit && <li>+{items.length - limit}</li>}
+    </ul>
+  );
+}
+
+function Links({ project }: { project: Project }) {
+  const t = useTranslations('projects');
+  return (
+    <div className="flex flex-wrap gap-2">
+      {project.demoUrl && (
+        <a
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-primary group px-4 py-2.5 text-sm"
+          aria-label={`${t('viewDemo')}: ${project.name}`}
+        >
+          {t('viewDemoShort')}
+          <ArrowUpRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      )}
+      {project.repoUrl && (
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-quiet px-4 py-2.5 text-sm"
+          aria-label={`${t('viewRepo')}: ${project.name}`}
+        >
+          <Code2 aria-hidden className="h-4 w-4" />
+          {t('viewCode')}
+        </a>
+      )}
+    </div>
+  );
+}
 
 export default function Projects() {
   const t = useTranslations('projects');
-  const [filter, setFilter] = useState<string>('all');
-
-  const highlightProject = portfolioData.projects.find((p) => p.highlight);
-  const restProjects = portfolioData.projects.filter((p) => !p.highlight);
-
-  const filteredProjects =
-    filter === 'all' ? restProjects : restProjects.filter((p) => p.technologies.includes(filter));
+  const thesis = portfolioData.projects.find((p) => p.highlight);
+  const rest = portfolioData.projects.filter((p) => !p.highlight);
 
   return (
-    <section id="projects" className="relative px-4 py-32">
-      <div className="mx-auto w-full max-w-7xl">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={fadeInUp}
-          className="mb-12 text-center"
-        >
-          <h2 className="mb-4 text-4xl font-bold text-zinc-900 dark:text-white md:text-5xl">
+    <section id="projects" aria-labelledby="projects-title" className="frame section">
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <Reveal className="lg:col-span-7">
+          <h2 id="projects-title" className="h2">
             {t('title')}
           </h2>
-          <p className="text-lg text-zinc-500 dark:text-gray-400">{t('description')}</p>
-        </motion.div>
+        </Reveal>
+        <Reveal order={1} className="lg:col-span-5">
+          <p className="max-w-md text-ink-2">{t('description')}</p>
+        </Reveal>
+      </div>
 
-        {/* Proyecto destacado (PFG) */}
-        {highlightProject && (
-          <motion.article
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={fadeInUp}
-            onMouseMove={handleSpotlightMove}
-            className="spotlight-card glass-strong relative mb-12 grid overflow-hidden rounded-3xl border border-blue-500/20 md:grid-cols-2"
-          >
-            <div className="absolute left-6 top-6 z-10 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-xs font-medium text-blue-200 backdrop-blur-md">
-              <Star className="h-3 w-3 fill-blue-200" />
-              {t('thesisProject')}
-            </div>
-
-            <div className="relative h-64 w-full overflow-hidden bg-linear-to-br from-blue-500/10 to-purple-500/10 md:h-full">
-              {highlightProject.image ? (
-                <Image
-                  src={highlightProject.image}
-                  alt={highlightProject.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              ) : (
-                <div className="flex h-full items-center justify-center">
-                  <div className="text-6xl opacity-20">⛽</div>
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-col justify-center p-8">
-              <h3 className="mb-3 text-3xl font-bold text-zinc-900 dark:text-white">
-                {highlightProject.name}
+      {thesis && (
+        <article className="mt-16 grid gap-8 lg:grid-cols-12 lg:gap-8" aria-labelledby="thesis-title">
+          <Reveal order={0} className="group relative aspect-[16/10] overflow-hidden bg-paper-2 lg:col-span-7">
+            {thesis.image && (
+              <Image
+                src={thesis.image}
+                alt={`${thesis.name}: ${t('thesisProject')}`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.04]"
+              />
+            )}
+          </Reveal>
+          <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+            <Reveal order={1}>
+              <h3 id="thesis-title" className="display text-[clamp(3.5rem,8vw,7.5rem)]">
+                {thesis.name}
               </h3>
-              <p className="mb-6 text-base leading-relaxed text-zinc-600 dark:text-gray-300">
-                {t(`items.${highlightProject.id}.description`)}
-              </p>
+              <p className="mt-4 text-xl font-semibold text-accent">{t('thesisGrade')}</p>
+              <p className="mt-6">{t(`items.${thesis.id}.description`)}</p>
+            </Reveal>
+            <Reveal order={2} className="space-y-6">
+              <TechList items={thesis.technologies} />
+              <Links project={thesis} />
+            </Reveal>
+          </div>
+        </article>
+      )}
 
-              <div className="mb-6 flex flex-wrap gap-2">
-                {highlightProject.technologies.map((tech) => {
-                  const iconData = getIconForTech(tech);
-                  const Icon = iconData?.icon;
-
-                  return (
-                    <span
-                      key={tech}
-                      className="flex items-center gap-1.5 rounded-full bg-black/5 px-3 py-1 text-xs text-zinc-700 dark:bg-white/5 dark:text-gray-300"
-                      title={tech}
-                    >
-                      {Icon && <Icon aria-hidden="true" className="h-3 w-3" style={{ color: iconData.color }} />}
-                      {tech}
-                    </span>
-                  );
-                })}
-              </div>
-
-              <div className="flex gap-3">
-                {highlightProject.repoUrl && (
-                  <a
-                    href={highlightProject.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-lg bg-black/5 px-5 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-black/10 hover:text-zinc-900 dark:bg-white/5 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white"
-                  >
-                    <Code2 className="h-4 w-4" />
-                    {t('viewCode')}
-                  </a>
-                )}
-                {highlightProject.demoUrl && (
-                  <a
-                    href={highlightProject.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-lg bg-blue-500/15 px-5 py-2.5 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-500/25 dark:bg-blue-500/20 dark:text-blue-300 dark:hover:bg-blue-500/30 dark:hover:text-blue-200"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    {t('viewDemoShort')}
-                  </a>
-                )}
-              </div>
-            </div>
-          </motion.article>
-        )}
-
-        {/* Filtros de tecnología */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainer(0.05)}
-          className="mb-12 flex flex-wrap justify-center gap-3"
-        >
-          <motion.button
-            variants={fadeInItem}
-            onClick={() => setFilter('all')}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-              filter === 'all'
-                ? 'glass-strong text-zinc-900 dark:text-white'
-                : 'glass text-zinc-500 hover:text-zinc-900 dark:text-gray-400 dark:hover:text-white'
-            }`}
-          >
-            {t('all')} ({restProjects.length})
-          </motion.button>
-          {['React', 'Next.js', 'Vite', 'Firebase', 'Django'].map((tech) => {
-            const count = restProjects.filter((p) => p.technologies.includes(tech)).length;
-
-            if (count === 0) return null;
-
-            const iconData = getIconForTech(tech);
-            const Icon = iconData?.icon;
-
-            return (
-              <motion.button
-                key={tech}
-                variants={fadeInItem}
-                onClick={() => setFilter(tech)}
-                className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  filter === tech
-                    ? 'glass-strong text-zinc-900 dark:text-white'
-                    : 'glass text-zinc-500 hover:text-zinc-900 dark:text-gray-400 dark:hover:text-white'
-                }`}
+      <h3 className="sr-only">{t('more')}</h3>
+      <ol className="mt-24 space-y-20 md:space-y-28">
+        {rest.map((project, i) => {
+          const flip = i % 2 === 1;
+          return (
+            <li key={project.id} className="group grid items-center gap-6 md:grid-cols-12 md:gap-10">
+              <Reveal
+                className={`relative aspect-[16/10] overflow-hidden bg-paper-2 md:col-span-6 ${flip ? 'md:order-last' : ''}`}
               >
-                {Icon && <Icon aria-hidden="true" className="h-4 w-4" style={{ color: iconData.color }} />}
-                {tech} ({count})
-              </motion.button>
-            );
-          })}
-        </motion.div>
-
-        {/* Grid de proyectos */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainer(0.08)}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {filteredProjects.map((project) => (
-            <motion.article
-              key={project.id}
-              variants={fadeInItem}
-              layout
-              onMouseMove={handleSpotlightMove}
-              whileHover={{ y: -3, scale: 1.015, transition: { duration: 0.45, ease: easeVercel } }}
-              className="spotlight-card glass group relative flex flex-col overflow-hidden rounded-2xl hover:glass-strong"
-            >
-              {/* Badge de destacado */}
-              {project.featured && (
-                <div className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-xs font-medium text-yellow-200 backdrop-blur-md">
-                  <Star className="h-3 w-3 fill-yellow-200" />
-                  {t('featured')}
-                </div>
-              )}
-
-              {project.inDevelopment && (
-                <div className="absolute left-4 top-4 z-10 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-xs font-medium text-emerald-200 backdrop-blur-md">
-                  {t('inDevelopment')}
-                </div>
-              )}
-
-              {/* Imagen del proyecto */}
-              <div className="relative h-48 w-full overflow-hidden bg-linear-to-br from-blue-500/10 to-purple-500/10">
-                {project.image ? (
+                {project.image && (
                   <Image
                     src={project.image}
-                    alt={project.name}
+                    alt={`${project.name}: ${t('viewDemo')}`}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-110"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.03]"
                   />
-                ) : (
-                  <div className="flex h-full items-center justify-center">
-                    <div className="text-6xl opacity-20">💻</div>
-                  </div>
                 )}
-              </div>
-
-              {/* Contenido */}
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="mb-2 text-xl font-semibold text-zinc-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
-                  {project.name}
-                </h3>
-
-                <p className="mb-4 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-gray-300">
-                  {t(`items.${project.id}.description`)}
+              </Reveal>
+              <Reveal order={1} className="md:col-span-6">
+                <p aria-hidden className="text-sm font-semibold text-ink-2 tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
                 </p>
-
-                {/* Technologies */}
-                <div className="mb-4 flex flex-wrap gap-2">
-                  {project.technologies.slice(0, 4).map((tech) => {
-                    const iconData = getIconForTech(tech);
-                    const Icon = iconData?.icon;
-
-                    return (
-                      <span
-                        key={tech}
-                        className="flex items-center gap-1.5 rounded-full bg-black/5 px-3 py-1 text-xs text-zinc-600 dark:bg-white/5 dark:text-gray-400"
-                        title={tech}
-                      >
-                        {Icon && <Icon aria-hidden="true" className="h-3 w-3" style={{ color: iconData.color }} />}
-                        {tech}
-                      </span>
-                    );
-                  })}
-                  {project.technologies.length > 4 && (
-                    <span className="rounded-full bg-black/5 px-3 py-1 text-xs text-zinc-600 dark:bg-white/5 dark:text-gray-400">
-                      +{project.technologies.length - 4}
-                    </span>
+                <h4 className="h3 mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  {project.name}
+                  {project.inDevelopment && (
+                    <span className="text-sm font-medium tracking-normal text-ink-2">{t('inDevelopment')}</span>
                   )}
+                </h4>
+                <p className="mt-4 max-w-[60ch]">{t(`items.${project.id}.description`)}</p>
+                <div className="mt-6">
+                  <TechList items={project.technologies} />
                 </div>
-
-                {/* Links */}
-                <div className="flex gap-3">
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-black/5 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-black/10 hover:text-zinc-900 dark:bg-white/5 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white"
-                    >
-                      <Code2 className="h-4 w-4" />
-                      {t('viewCode')}
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-500/15 px-4 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-500/25 dark:bg-blue-500/20 dark:text-blue-300 dark:hover:bg-blue-500/30 dark:hover:text-blue-200"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      {t('viewDemoShort')}
-                    </a>
-                  )}
+                <div className="mt-6">
+                  <Links project={project} />
                 </div>
-              </div>
-            </motion.article>
-          ))}
-        </motion.div>
-
-        {/* Concursos y reconocimientos */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={fadeInUp}
-          className="mt-16"
-        >
-          <h3 className="mb-6 text-center text-2xl font-semibold text-zinc-900 dark:text-white">
-            {t('competition.heading')}
-          </h3>
-          <article
-            onMouseMove={handleSpotlightMove}
-            className="spotlight-card glass-strong relative mx-auto max-w-3xl overflow-hidden rounded-2xl border border-yellow-500/20"
-          >
-            <div className="grid grid-cols-3 gap-1">
-              {portfolioData.competitionPhotos.map((src) => (
-                <div key={src} className="relative aspect-[4/3] bg-linear-to-br from-yellow-500/10 to-blue-500/10">
-                  <Image
-                    src={src}
-                    alt={t('competition.photoAlt')}
-                    fill
-                    sizes="(max-width: 768px) 33vw, 256px"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="flex items-start gap-4 p-6">
-            <div className="glass-strong shrink-0 rounded-full p-2">
-              <Trophy className="h-5 w-5 text-yellow-500 dark:text-yellow-300" />
-            </div>
-            <div>
-              <p className="font-semibold text-zinc-900 dark:text-white">
-                {t('competition.title')}
-              </p>
-              <p className="mb-3 text-sm text-zinc-500 dark:text-gray-400">
-                {t('competition.organizer')}
-              </p>
-              <p className="text-sm leading-relaxed text-zinc-600 dark:text-gray-300">
-                {t('competition.description')}
-              </p>
-            </div>
-            </div>
-          </article>
-        </motion.div>
-
-        {/* Mensaje si no hay proyectos con ese filtro */}
-        {filteredProjects.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="glass rounded-2xl p-12 text-center"
-          >
-            <p className="text-zinc-500 dark:text-gray-400">{t('noResults')}</p>
-          </motion.div>
-        )}
-      </div>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

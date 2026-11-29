@@ -1,107 +1,68 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Award, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
-import { easeVercel, fadeInUp, fadeInItem, staggerContainer, viewportOnce } from '@/lib/motion';
-import { handleSpotlightMove } from '@/lib/spotlight';
+import Reveal from '@/components/Reveal';
 
 export default function Certifications() {
   const t = useTranslations('certifications');
 
   return (
-    <section id="certifications" className="relative px-4 py-32">
-      <div className="mx-auto w-full max-w-6xl">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={fadeInUp}
-          className="mb-16 text-center"
-        >
-          <h2 className="mb-4 text-4xl font-bold text-zinc-900 dark:text-white md:text-5xl">
+    <section id="certifications" aria-labelledby="certifications-title" className="frame section">
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <Reveal className="lg:col-span-7">
+          <h2 id="certifications-title" className="h2">
             {t('title')}
           </h2>
-          <p className="text-lg text-zinc-500 dark:text-gray-400">{t('description')}</p>
-        </motion.div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          variants={staggerContainer(0.08)}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {portfolioData.certifications.map((cert) => {
-            const description = t.has(`items.${cert.id}.description`)
-              ? t(`items.${cert.id}.description`)
-              : null;
-
-            return (
-              <motion.article
-                key={cert.id}
-                variants={fadeInItem}
-                onMouseMove={handleSpotlightMove}
-                whileHover={{ y: -2, scale: 1.015, transition: { duration: 0.45, ease: easeVercel } }}
-                className="spotlight-card glass relative flex flex-col rounded-2xl p-6 hover:glass-strong"
-              >
-                <div className="mb-4 flex items-start gap-3">
-                  {cert.logo ? (
-                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white p-2">
-                      <Image
-                        src={cert.logo}
-                        alt={`${cert.issuer} logo`}
-                        width={48}
-                        height={48}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                  ) : (
-                    <div className="glass-strong shrink-0 rounded-full p-2">
-                      <Award className="h-5 w-5 text-blue-500 dark:text-blue-400" />
-                    </div>
-                  )}
-                  <div>
-                    <p className="font-semibold text-zinc-900 dark:text-white">
-                      {t(`items.${cert.id}.title`)}
-                    </p>
-                    <p className="text-sm text-zinc-500 dark:text-gray-400">
-                      {cert.issuer}
-                      {cert.date ? ` · ${cert.date}` : ''}
-                    </p>
-                  </div>
-                </div>
-
-                {description && (
-                  <p className="mb-4 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-gray-300">
-                    {description}
-                  </p>
-                )}
-
-                {cert.credentialId && (
-                  <p className="mt-auto break-all text-xs text-zinc-500 dark:text-gray-500">
-                    {t('credentialId')}: {cert.credentialId}
-                  </p>
-                )}
-
-                {cert.url && (
-                  <a
-                    href={cert.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-blue-500/15 px-4 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-500/25 dark:bg-blue-500/20 dark:text-blue-300 dark:hover:bg-blue-500/30 dark:hover:text-blue-200"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    {t('viewCredential')}
-                  </a>
-                )}
-              </motion.article>
-            );
-          })}
-        </motion.div>
+        </Reveal>
+        <Reveal order={1} className="lg:col-span-5">
+          <p className="max-w-md text-ink-2">{t('description')}</p>
+        </Reveal>
       </div>
+
+      <ul className="mt-14 grid gap-4 md:grid-cols-2">
+        {portfolioData.certifications.map((cert, i) => {
+          const description = t.has(`items.${cert.id}.description`) ? t(`items.${cert.id}.description`) : null;
+          const Tag = cert.url ? 'a' : 'div';
+          return (
+            <Reveal as="li" key={cert.id} order={i % 2} className={i === 0 ? 'md:col-span-2' : ''}>
+              <Tag
+                {...(cert.url ? { href: cert.url, target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="group flex h-full items-start gap-5 bg-paper-2 p-6 transition-colors duration-300 hover:bg-paper-3 md:p-8"
+              >
+                {cert.logo && (
+                  <div className="h-14 w-14 shrink-0 bg-white p-2.5">
+                    <Image src={cert.logo} alt="" width={56} height={56} className="h-full w-full object-contain" />
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <h3 className={`font-semibold tracking-tight ${i === 0 ? 'text-3xl md:text-4xl' : 'text-xl'}`}>
+                    {t(`items.${cert.id}.title`)}
+                  </h3>
+                  <p className="mt-1 text-ink-2">
+                    {cert.issuer}
+                    {cert.date ? ` · ${cert.date}` : ''}
+                  </p>
+                  {description && <p className="mt-3 max-w-[60ch]">{description}</p>}
+                  {cert.credentialId && (
+                    <p className="mt-3 truncate text-sm text-ink-2" title={cert.credentialId}>
+                      {t('credentialId')}: {cert.credentialId}
+                    </p>
+                  )}
+                </div>
+                {cert.url && (
+                  <ArrowUpRight
+                    aria-label={t('viewCredential')}
+                    className="h-6 w-6 shrink-0 text-ink-2 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent"
+                  />
+                )}
+              </Tag>
+            </Reveal>
+          );
+        })}
+      </ul>
     </section>
   );
 }

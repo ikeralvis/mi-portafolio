@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Check, Link2, Linkedin } from 'lucide-react';
+import { Check, Link2 } from 'lucide-react';
+import { FaLinkedin } from 'react-icons/fa';
 import { FaWhatsapp, FaXTwitter } from 'react-icons/fa6';
 import { SITE_URL } from '@/lib/seo';
 
 const linkClass =
-  'glass flex h-10 w-10 items-center justify-center rounded-full text-zinc-700 transition-colors hover:glass-strong hover:text-zinc-900 dark:text-gray-300 dark:hover:text-white';
+  'flex h-10 w-10 items-center justify-center rounded-full bg-paper/10 transition-colors hover:bg-paper/20 active:scale-95';
 
 export default function ShareLinks() {
   const t = useTranslations('share');
@@ -25,8 +26,8 @@ export default function ShareLinks() {
   };
 
   return (
-    <div className="flex items-center justify-center gap-3">
-      <span className="text-sm text-zinc-500 dark:text-gray-500">{t('label')}</span>
+    <div className="flex items-center gap-3">
+      <span className="text-sm opacity-70">{t('label')}</span>
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
         target="_blank"
@@ -34,7 +35,7 @@ export default function ShareLinks() {
         aria-label={t('linkedin')}
         className={linkClass}
       >
-        <Linkedin aria-hidden="true" className="h-4 w-4" />
+        <FaLinkedin aria-hidden="true" className="h-4 w-4" />
       </a>
       <a
         href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedText}`}
@@ -56,7 +57,7 @@ export default function ShareLinks() {
       </a>
       <button type="button" onClick={copy} aria-label={t('copy')} className={linkClass}>
         {copied ? (
-          <Check aria-hidden="true" className="h-4 w-4 text-green-500" />
+          <Check aria-hidden="true" className="h-4 w-4 text-accent" />
         ) : (
           <Link2 aria-hidden="true" className="h-4 w-4" />
         )}

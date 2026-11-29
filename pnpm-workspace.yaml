@@ -1,0 +1,9 @@
+# Latest releases published <24h before install; excluded on purpose to stay on the newest versions.
+minimumReleaseAgeExclude:
+  - lucide-react
+  - simple-icons
+
+# Native build scripts stay skipped, same as with pnpm 10.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false

@@ -2,64 +2,63 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ------------------------------------------------------------------
+   Design tokens · "Editorial claro"
+   One ground, one ink, one accent (Liferay blue). Surfaces are separated
+   by a tone step, never by lines or shadows.
+   ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --muted-foreground: #52525b;
-  --subtle-foreground: #71717a;
-  --faint-foreground: #a1a1aa;
+  --paper: #f2f0eb;
+  --paper-2: #e7e4dd;
+  --paper-3: #dcd8cf;
+  --ink: #121211;
+  --ink-2: #55534e;
+  --accent: #0957b8;
+  --accent-ink: #ffffff;
+  --focus-ring: #0957b8;
 
-  --glass-bg: rgba(0, 0, 0, 0.035);
-  --glass-border: rgba(0, 0, 0, 0.08);
-  --glass-strong-bg: rgba(0, 0, 0, 0.06);
-  --glass-strong-border: rgba(0, 0, 0, 0.14);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
-  --accent-blob-1: rgba(59, 130, 246, 0.12);
-  --accent-blob-2: rgba(168, 85, 247, 0.1);
+  /* Fluid type: two sizes do the visible work, display and text. */
+  --text-display: clamp(4.5rem, 17vw, 17rem);
+  --text-h2: clamp(2.75rem, 7vw, 6.5rem);
+  --text-h3: clamp(1.75rem, 3.4vw, 3rem);
+  --text-statement: clamp(1.5rem, 2.6vw, 2.25rem);
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-small: 0.875rem;
 
-  --gradient-text-from: #0a0a0a;
-  --gradient-text-to: #52525b;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --section-gap: clamp(7.5rem, 14vw, 13rem);
+}
 
-  --scrollbar-track: #f4f4f5;
-  --scrollbar-thumb: #a1a1aa;
-  --scrollbar-thumb-hover: #52525b;
-
-  /* Motion / interaction system */
-  --ease-vercel: cubic-bezier(0.16, 1, 0.3, 1);
-  --accent: #3b82f6;
-  --focus-ring: #3b82f6;
-  --spotlight-color: rgba(59, 130, 246, 0.14);
-  --spotlight-border: rgba(59, 130, 246, 0.35);
-  --shine-color: rgba(255, 255, 255, 0.35);
+@media (max-width: 640px) {
+  :root {
+    --text-display: 25vw;
+  }
 }
 
 .dark {
-  --background: #000000;
-  --foreground: #ffffff;
-  --muted-foreground: #d1d5db;
-  --subtle-foreground: #9ca3af;
-  --faint-foreground: #6b7280;
+  --paper: #0f0f0e;
+  --paper-2: #1a1a18;
+  --paper-3: #262623;
+  --ink: #f2f0eb;
+  --ink-2: #a8a59e;
+  --accent: #5b9bff;
+  --accent-ink: #0f0f0e;
+  --focus-ring: #5b9bff;
+}
 
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-strong-bg: rgba(255, 255, 255, 0.1);
-  --glass-strong-border: rgba(255, 255, 255, 0.2);
-
-  --accent-blob-1: rgba(59, 130, 246, 0.1);
-  --accent-blob-2: rgba(168, 85, 247, 0.1);
-
-  --gradient-text-from: #ffffff;
-  --gradient-text-to: #666666;
-
-  --scrollbar-track: #000000;
-  --scrollbar-thumb: #666666;
-  --scrollbar-thumb-hover: #ffffff;
-
-  --accent: #60a5fa;
-  --focus-ring: #60a5fa;
-  --spotlight-color: rgba(96, 165, 250, 0.16);
-  --spotlight-border: rgba(96, 165, 250, 0.4);
-  --shine-color: rgba(255, 255, 255, 0.16);
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-inter-tight), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease-expo: var(--ease-out-expo);
 }
 
 html {
@@ -71,8 +70,21 @@ html.dark {
   color-scheme: dark;
 }
 
+body {
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'ss01', 'cv11', 'tnum';
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
 section[id] {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 5rem;
 }
 
 h1,
@@ -81,194 +93,259 @@ h3 {
   text-wrap: balance;
 }
 
+p {
+  text-wrap: pretty;
+}
+
+@layer components {
+  /* Page frame: one pair of equal outer margins, used everywhere. */
+  .frame {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: calc(var(--section-gap) / 2);
+  }
+
+  .display {
+    font-size: var(--text-display);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.84;
+  }
+
+  .h2 {
+    font-size: var(--text-h2);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  .h3 {
+    font-size: var(--text-h3);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .statement {
+    font-size: var(--text-statement);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+  }
+
+  /* Buttons: flat, fully round, decided once. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.85rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform 0.35s var(--ease-out-expo), background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-quiet {
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+
+  .btn-quiet:hover {
+    background: var(--paper-3);
+  }
+
+  /* Underline that grows from the left on hover. */
+  .link-grow {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.35s ease, text-underline-offset 0.45s var(--ease-out-expo);
+  }
+
+  .link-grow:hover,
+  .link-grow:focus-visible {
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.12em;
+  }
+}
+
+/* Masked line reveal for the hero name. Pure CSS so it runs before
+   hydration and never leaves content hidden if JS fails. */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.mask-line > span {
+  display: block;
+  animation: rise-in 1.1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro-delay) + var(--line-delay, 0s));
+}
+
+.fade-in {
+  animation: fade-up 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro-delay) + var(--line-delay, 0s));
+}
+
+:root {
+  --intro-delay: 1.75s;
+}
+
+html[data-intro-seen] {
+  --intro-delay: 0.1s;
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Preloader: cycles four words, then lifts away. CSS only. */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  animation: lift-away 0.9s var(--ease-in-out-quart) 1.25s forwards;
+  pointer-events: none;
+}
+
+.preloader-words {
+  position: relative;
+  height: 1em;
+  overflow: hidden;
+  font-size: clamp(3rem, 11vw, 9rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.preloader-words span {
+  display: block;
+  height: 1em;
+}
+
+.preloader-words .stack {
+  animation: word-stack 1.2s var(--ease-out-expo) forwards;
+}
+
+@keyframes word-stack {
+  0%, 22% { transform: translateY(0); }
+  25%, 47% { transform: translateY(-1em); }
+  50%, 72% { transform: translateY(-2em); }
+  75%, 100% { transform: translateY(-3em); }
+}
+
+@keyframes lift-away {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+html[data-intro-seen] .preloader {
+  display: none;
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;
   left: 0.75rem;
   z-index: 100;
   transform: translateY(-200%);
-  padding: 0.5rem 1rem;
+  padding: 0.6rem 1rem;
   border-radius: 9999px;
-  background: var(--foreground);
-  color: var(--background);
-  font-weight: 500;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
 }
 
 .skip-link:focus-visible {
   transform: translateY(0);
 }
 
+*:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--paper-3);
+  border-radius: 9999px;
+  border: 2px solid var(--paper);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
 
-body {
-  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: var(--background);
-  color: var(--foreground);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tabular-nums', 'liga', 'kern';
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Glass effect utility classes */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.glass-strong {
-  background: var(--glass-strong-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-strong-border);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
-}
-
-/* Focus visible for accessibility */
-*:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-  border-radius: 4px;
-  transition: outline-offset 0.15s var(--ease-vercel);
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--gradient-text-from) 0%, var(--gradient-text-to) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Selection */
-::selection {
-  background-color: var(--accent);
-  color: #ffffff;
-}
-
-/* Cursor-tracking spotlight for cards. Mouse position is written to
-   --mouse-x/--mouse-y via a plain style.setProperty (see lib/spotlight.ts),
-   so this never triggers a React re-render and stays GPU-cheap. */
-.spotlight-card {
-  position: relative;
-  isolation: isolate;
-  transform: translateZ(0);
-  transition: transform 0.45s var(--ease-vercel), border-color 0.45s var(--ease-vercel),
-    background-color 0.3s ease;
-  will-change: transform;
-}
-
-.spotlight-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    var(--spotlight-color),
-    transparent 60%
-  );
-  opacity: 0;
-  transition: opacity 0.4s var(--ease-vercel);
-  pointer-events: none;
-}
-
-.spotlight-card:hover::before,
-.spotlight-card:focus-within::before {
-  opacity: 1;
-}
-
-.spotlight-card:hover,
-.spotlight-card:focus-within {
-  border-color: var(--spotlight-border);
-}
-
-/* Lifts plain (non-positioned) content above the ::before glow layer.
-   Tailwind v4 puts every utility class in `@layer utilities`, which the
-   cascade ALWAYS ranks above any unlayered CSS — regardless of
-   specificity, :where(), or source order. A plain, unlayered
-   `.spotlight-card > *` rule therefore beats `.absolute`/`.z-10` on the
-   "featured" badge outright, silently flipping it to `position: relative`
-   and dragging it into the card's grid/flex flow (which is what was
-   displacing the project images). Declaring this in `@layer base` — a
-   layer Tailwind itself places before `utilities` — puts it back under
-   every utility class, so `.absolute`/`.z-10` still win as expected. */
-@layer base {
-  .spotlight-card > * {
-    position: relative;
-    z-index: 1;
+  .preloader {
+    display: none;
   }
-}
 
-/* Diagonal shine sweep for the primary CTA */
-.shine-cta {
-  position: relative;
-  overflow: hidden;
-}
+  .mask-line > span,
+  .fade-in {
+    animation: none;
+  }
 
-.shine-cta::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(115deg, transparent, var(--shine-color), transparent);
-  transform: skewX(-20deg) translateZ(0);
-  transition: left 0.7s var(--ease-vercel);
-  pointer-events: none;
-}
-
-.shine-cta:hover::after {
-  left: 130%;
-}
-
-/* Sliding underline for plain-text links */
-.link-underline {
-  position: relative;
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.4s var(--ease-vercel);
-}
-
-.link-underline:hover,
-.link-underline:focus-visible {
-  background-size: 100% 1px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spotlight-card,
-  .shine-cta::after,
-  .link-underline {
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
   }
 }

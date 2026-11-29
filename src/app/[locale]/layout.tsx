@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "../globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -9,13 +9,14 @@ import { notFound } from 'next/navigation';
 import { ThemeProvider } from 'next-themes';
 import { MotionConfig } from 'framer-motion';
 import { routing, type Locale } from '@/i18n/routing';
-import NavControls from '@/components/NavControls';
+import Nav from '@/components/Nav';
+import Preloader from '@/components/Preloader';
 import JsonLd from '@/components/JsonLd';
 import { SITE_URL, SITE_NAME } from '@/lib/seo';
 
-const inter = Inter({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-inter-tight",
   display: 'swap',
   preload: true,
 });
@@ -24,8 +25,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f0eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f0e" },
   ],
 };
 
@@ -53,15 +54,18 @@ export async function generateMetadata({
     description: t('description'),
     keywords: [
       "Iker Alvis Veloso",
+      "Iker Alvis",
       "Liferay Frontend Developer",
-      "Desarrollador Frontend",
+      "Liferay Client Extensions",
+      locale === 'es' ? "Desarrollador Frontend" : "Frontend Developer",
+      locale === 'es' ? "Ingeniero Informático" : "Computer Engineer",
       "React",
       "Next.js",
       "TypeScript",
-      "Portfolio",
-      "Bilbao",
       "Ayesa Digital",
-      "Universidad de Deusto"
+      "Universidad de Deusto",
+      "TankGo",
+      "Bilbao",
     ],
     authors: [{ name: "Iker Alvis Veloso", url: "https://github.com/ikeralvis" }],
     applicationName: "Iker Alvis",
@@ -86,20 +90,14 @@ export async function generateMetadata({
       title: t('title'),
       description: t('ogDescription'),
       siteName: SITE_NAME,
-      images: [
-        {
-          url: "/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: t('ogImageAlt'),
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: t('title'),
       description: t('twitterDescription'),
-      images: ["/og-image.png"],
+    },
+    verification: {
+      google: 'tiZShbIP9iXkI7sKRl0uBUpEPisZGATKlzLvP_czs6I',
     },
     alternates: {
       canonical,
@@ -128,17 +126,24 @@ export default async function LocaleLayout({
   const tNav = await getTranslations({ locale, namespace: 'nav' });
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={locale} className={interTight.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <meta name="google-site-verification" content="tiZShbIP9iXkI7sKRl0uBUpEPisZGATKlzLvP_czs6I" />
+        {/* Show the intro only once per session: mark the root before paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('intro-seen'))document.documentElement.setAttribute('data-intro-seen','');else sessionStorage.setItem('intro-seen','1')}catch(e){}",
+          }}
+        />
         <JsonLd locale={locale} />
       </head>
-      <body className={`${inter.variable} antialiased`} suppressHydrationWarning>
+      <body className="antialiased" suppressHydrationWarning>
         <a href="#main" className="skip-link">{tNav('skipToContent')}</a>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NextIntlClientProvider>
             <MotionConfig reducedMotion="user">
-              <NavControls />
+              <Preloader />
+              <Nav />
               {children}
               <Analytics />
               <SpeedInsights />

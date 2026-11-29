@@ -3,26 +3,27 @@
 import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { easeVercel, springHover, springTap } from '@/lib/motion';
+import { useTranslations } from 'next-intl';
+import { easeVercel } from '@/lib/motion';
 import { useMounted } from '@/lib/useMounted';
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useMounted();
+  const t = useTranslations('nav');
 
   if (!mounted) {
-    return <div className="h-10 w-10 rounded-full" aria-hidden />;
+    return <div className="h-9 w-9" aria-hidden />;
   }
 
   const isDark = resolvedTheme === 'dark';
 
   return (
-    <motion.button
+    <button
+      type="button"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="glass relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full transition-colors hover:glass-strong"
-      whileHover={{ scale: 1.05, transition: springHover }}
-      whileTap={{ scale: 0.95, transition: springTap }}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full transition-colors hover:bg-paper/15 active:scale-95"
+      aria-label={isDark ? t('lightMode') : t('darkMode')}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -31,11 +32,11 @@ export default function ThemeToggle() {
           animate={{ opacity: 1, rotate: 0, scale: 1 }}
           exit={{ opacity: 0, rotate: 90, scale: 0.4 }}
           transition={{ duration: 0.35, ease: easeVercel }}
-          className="flex items-center justify-center"
+          className="flex"
         >
-          {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          {isDark ? <Sun aria-hidden className="h-4 w-4" /> : <Moon aria-hidden className="h-4 w-4" />}
         </motion.span>
       </AnimatePresence>
-    </motion.button>
+    </button>
   );
 }

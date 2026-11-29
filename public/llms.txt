@@ -1,38 +1,54 @@
 # Iker Alvis Veloso
 
-> Desarrollador frontend (Liferay, React, TypeScript) en Ayesa Digital, Bilbao (España). Graduado en Ingeniería Informática por la Universidad de Deusto. Portfolio bilingüe (ES/EN) con proyectos propios en Next.js.
+> Ingeniero Informático por la Universidad de Deusto y Liferay Frontend Developer en Ayesa Digital (Bilbao, España). Diseña y desarrolla interfaces claras y accesibles en portales Liferay con React y TypeScript. Portfolio bilingüe (ES/EN).
 
 ## Páginas
 
-- [Portfolio (ES)](https://ikeralvis-dev.vercel.app): Stack, experiencia, proyectos, certificados y contacto.
-- [Portfolio (EN)](https://ikeralvis-dev.vercel.app/en): Same content in English.
-- [CV (ES)](https://ikeralvis-dev.vercel.app/CV_Iker_Es.pdf)
-- [CV (EN)](https://ikeralvis-dev.vercel.app/CV_Iker_En.pdf)
+- [Portfolio (ES)](https://ikeralvis.vercel.app): proyectos, concursos, experiencia, formación, stack, certificados y contacto.
+- [Portfolio (EN)](https://ikeralvis.vercel.app/en): same content in English.
+- [CV (ES)](https://ikeralvis.vercel.app/CV_Iker_Es.pdf)
+- [CV (EN)](https://ikeralvis.vercel.app/CV_Iker_En.pdf)
 
 ## Experiencia
 
-- Ayesa Digital: Liferay Frontend Developer (desde jul 2026); prácticas front-end (jun 2025 - jun 2026).
-- DeustoTech (DEUSTEK / MoreLAB): becario de investigación (feb - jul 2026). Modelo de predicción de precios de carburantes y microservicios con API REST (TankGo).
-- Universidad de Deusto: Grado en Ingeniería Informática (2022 - 2026).
+- Ayesa Digital, Liferay Frontend Developer (desde jul 2026): Client Extensions en React y TypeScript, componentes custom, plantillas FreeMarker y maquetación de páginas accesibles en Liferay DXP, en proyectos Scrum.
+- Ayesa Digital, prácticas de desarrollo front-end (jun 2025 - jun 2026): formación en Liferay DXP, páginas y componentes con React y JavaScript, corrección de bugs y mantenimiento evolutivo.
+- DeustoTech (DEUSTEK / MoreLAB), becario de investigación (feb - jul 2026): modelo de predicción de precios de carburantes y microservicios con API REST (proyecto TankGo).
+
+## Formación
+
+- Grado en Ingeniería Informática, Universidad de Deusto (2022 - 2026). Trabajo de Fin de Grado (TankGo) calificado con 9.9 / 10.
 
 ## Proyectos
 
-- [TankGo](https://tankgo.dev): comparador de precios de carburante con predicción a 7 días (Proyecto de Fin de Grado).
+- [TankGo](https://tankgo.dev) ([código](https://github.com/ikeralvis/gasolineras_project)): Trabajo de Fin de Grado. Comparador de precios de carburante en tiempo real con recomendación de parada en ruta, agente de voz y predicción de precios a 7 días. Next.js, Fastify, FastAPI, PostgreSQL, Docker y Google Cloud Run.
+- [BilboTrans](https://bilbotrans.vercel.app/) ([código](https://github.com/ikeralvis/bilbotrans)): PWA para el Metro Bilbao en tiempo real.
+- [CityInsight](https://ikeralvis.github.io/CityInsight/): plataforma con IA generativa para ayuntamientos. Ganador de la fase Deusto y finalista nacional de OA6 for University (IBM Consulting).
 - [Fintek](https://fintek-app.vercel.app/): finanzas personales con Next.js, Supabase y PWA.
-- [BilboTrans](https://bilbotrans.vercel.app/): Metro Bilbao en tiempo real ([código](https://github.com/ikeralvis/bilbotrans)).
-- Waytro: gestor de viajes e itinerarios (en desarrollo).
-- [CityInsight](https://ikeralvis.github.io/CityInsight/): IA generativa para ayuntamientos; finalista de OA6 for University (IBM Consulting).
-- [StudioTools](https://studiotools.netlify.app/) y [Pinfluence](https://pinfluence-clone.vercel.app/).
+- [StudioTools](https://studiotools.netlify.app/): gestor de herramientas web con React, Vite y Firebase.
+- [Pinfluence Clone](https://pinfluence-clone.vercel.app/): clon de Pinterest con la API de Unsplash.
+- Waytro (gestor de viajes) y Blogs (Astro): en desarrollo.
 
-## Perfiles
+## Concursos
 
-- [GitHub](https://github.com/ikeralvis)
-- [LinkedIn](https://linkedin.com/in/iker-alvis)
+- OA6 for University, 3.ª edición (IBM Consulting, feb - jun 2025): ganadores de la fase Universidad de Deusto y de la Liga Deusto; finalistas en la final nacional con CityInsight.
 
 ## Stack
 
-React, Next.js, TypeScript, JavaScript, Tailwind CSS, Liferay, Supabase, MongoDB, PostgreSQL, MySQL, Docker, Scrum.
+React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Liferay, FreeMarker, Node.js, Fastify, Python, FastAPI, Java, PostgreSQL, MongoDB, SQLite, MySQL, Supabase, Firebase, Docker, Google Cloud Run, Vercel, Netlify, Claude Code, Gemini CLI, Git, Figma, Scrum, Kanban.
+
+## Certificados
+
+- [Claude 101, Claude Academy (Anthropic)](https://academy.claude.com/verify/a2fa65f7edd784845d759df6c23548c7), nov 2026.
+- Introduction to Artificial Intelligence (LinkedIn Learning), 2024.
+- Competencias digitales para profesionales y Desarrollo web HTML y CSS (Google), 2024.
 
 ## Idiomas
 
-Español (nativo), inglés (B2 Cambridge First), euskera (B2 HABE).
+Español (nativo), inglés (B2 First, Cambridge), euskera (B2, HABE).
+
+## Contacto
+
+- [GitHub](https://github.com/ikeralvis)
+- [LinkedIn](https://linkedin.com/in/iker-alvis)
+- Email: ikeralvis14@gmail.com

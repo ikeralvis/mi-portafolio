@@ -1,14 +1,14 @@
 {
     "metadata": {
-        "title": "Iker Alvis Veloso | Liferay Frontend Developer",
-        "description": "Graduado en Ingeniería Informática y desarrollador frontend en Ayesa Digital. Portfolio con proyectos en React, Next.js y TypeScript.",
-        "ogDescription": "Portfolio de Iker Alvis Veloso: desarrollador frontend con experiencia en React, Next.js, TypeScript y Liferay.",
-        "twitterDescription": "Portfolio de desarrollo frontend: React, Next.js, TypeScript y Liferay.",
-        "ogImageAlt": "Iker Alvis Veloso - Portfolio de desarrollador frontend"
+        "title": "Iker Alvis Veloso · Liferay Frontend Developer",
+        "description": "Ingeniero Informático por la Universidad de Deusto y Liferay Frontend Developer en Ayesa Digital. Proyectos en React, Next.js y TypeScript, como TankGo.",
+        "ogDescription": "Portfolio de Iker Alvis Veloso: Liferay Frontend Developer en Ayesa Digital. Proyectos, experiencia, stack y certificados.",
+        "twitterDescription": "Liferay Frontend Developer en Ayesa Digital. React, Next.js, TypeScript y Liferay.",
+        "ogImageAlt": "Iker Alvis Veloso · Liferay Frontend Developer"
     },
     "personal": {
         "role": "Liferay Frontend Developer",
-        "bio": "Graduado en Ingeniería Informática por la Universidad de Deusto y desarrollador frontend en Ayesa Digital, creando portales corporativos con React y TypeScript. Me especializo en interfaces intuitivas que cumplen los requisitos del cliente. Proactivo y orientado a resultados, con foco en la calidad del código, el aprendizaje continuo y el trabajo en equipos multidisciplinares."
+        "bio": "Diseño y desarrollo interfaces claras y accesibles en portales Liferay con React y TypeScript. Recién graduado en Ingeniería Informática, he trabajado con metodologías ágiles en proyectos en equipo."
     },
     "nav": {
         "home": "Inicio",
@@ -19,21 +19,32 @@
         "skipToContent": "Saltar al contenido",
         "certifications": "Certificados",
         "changeLanguage": "Cambiar idioma",
-        "footerNav": "Navegación del pie de página"
+        "footerNav": "Navegación del pie de página",
+        "awards": "Concursos",
+        "stack": "Stack",
+        "menu": "Navegación principal",
+        "lightMode": "Cambiar a modo claro",
+        "darkMode": "Cambiar a modo oscuro",
+        "education": "Formación"
     },
     "hero": {
         "greeting": "Hola, soy",
         "cta": "Ver proyectos",
-        "contact": "Contactar"
+        "contact": "Contactar",
+        "lead": "Ingeniero Informático por la Universidad de Deusto y Liferay Frontend Developer en Ayesa Digital.",
+        "cv": "Descargar CV",
+        "photoAlt": "Retrato de Iker Alvis Veloso"
     },
     "about": {
-        "title": "Stack Tecnológico",
-        "description": "Tecnologías y herramientas con las que trabajo",
+        "title": "Stack",
+        "description": "Con lo que trabajo cada día y lo que he usado en mis proyectos.",
         "stackLabels": {
             "frontend": "Frontend",
-            "database": "Base de Datos",
-            "methodologies": "Metodologías",
-            "tools": "Herramientas y Otros"
+            "backend": "Backend",
+            "database": "Bases de datos",
+            "cloud": "Cloud y DevOps",
+            "ai": "IA",
+            "tools": "Herramientas y metodologías"
         }
     },
     "experience": {
@@ -49,20 +60,20 @@
                     "position": "Liferay Frontend Developer",
                     "period": "Jul 2026 - Actualmente",
                     "bullets": [
-                        "Contrato a jornada completa desarrollando <strong>portales corporativos</strong> con <strong>Liferay</strong>, <strong>React</strong> y <strong>TypeScript</strong>.",
-                        "Diseño e implementación de interfaces intuitivas y accesibles, cumpliendo los criterios y requisitos definidos por cliente.",
-                        "Desarrollo de <strong>Client Extensions</strong> y componentes modulares reutilizables para acelerar la entrega de nuevas funcionalidades.",
-                        "Colaboración estrecha con equipos de diseño, backend y producto aplicando <strong>Scrum</strong> para maximizar la calidad y el valor entregado."
+                        "Desarrollo de <strong>Client Extensions</strong> de Liferay con <strong>React</strong> y <strong>TypeScript</strong>: funcionalidades a medida que se integran en el portal sin modificar el núcleo de la plataforma.",
+                        "Creación de <strong>componentes custom</strong> reutilizables y plantillas <strong>FreeMarker</strong> para mostrar contenido dinámico de forma consistente en todo el sitio.",
+                        "Maquetación y construcción de páginas completas en <strong>Liferay DXP</strong>, responsive y <strong>accesibles</strong>.",
+                        "Responsable de cumplir los requisitos del cliente de principio a fin: análisis, estimación y entrega con criterios de aceptación claros, en proyectos <strong>Scrum</strong> junto a diseño, backend y negocio."
                     ]
                 },
                 "intern": {
                     "position": "Prácticas - Desarrollador Front-End",
                     "period": "Jun 2025 - Jun 2026",
                     "bullets": [
-                        "Desarrollo e implementación de páginas y componentes en portales corporativos.",
-                        "Creación de funcionalidades complejas y modulares usando <strong>Client Extensions</strong> basadas en <strong>React.js</strong> y <strong>JavaScript (ES6+)</strong>.",
-                        "Responsable de la corrección de <strong>bugs</strong> y el mantenimiento evolutivo de las aplicaciones para asegurar un óptimo rendimiento.",
-                        "Colaboración en equipos multidisciplinares aplicando la metodología ágil <strong>Scrum</strong>."
+                        "Formación en la plataforma <strong>Liferay DXP</strong>: estructura de sitios, fragmentos, plantillas y <strong>Client Extensions</strong>.",
+                        "Primeras funcionalidades en producción: páginas y componentes para portales corporativos con <strong>React</strong> y <strong>JavaScript (ES6+)</strong>.",
+                        "Corrección de <strong>bugs</strong> y mantenimiento evolutivo de las aplicaciones, trabajando con el flujo del equipo en <strong>Git</strong>.",
+                        "Integración progresiva en un equipo <strong>Scrum</strong>: dailies, sprints y entregas para cliente."
                     ]
                 }
             }
@@ -91,11 +102,12 @@
                 "Arquitecturas cloud e infraestructuras: contenerización con <strong>Docker</strong> y diseño de arquitecturas de sistemas en la nube.",
                 "Seguridad de la información: fundamentos de ciberseguridad y buenas prácticas de protección de datos."
             ]
-        }
+        },
+        "educationTitle": "Formación"
     },
     "projects": {
         "title": "Proyectos",
-        "description": "Aplicaciones y proyectos destacados que he desarrollado",
+        "description": "Mis proyectos personales, empezando por mi Trabajo de Fin de Grado.",
         "viewRepo": "Ver repositorio",
         "viewDemo": "Ver demo",
         "viewCode": "Código",
@@ -116,7 +128,7 @@
                 "description": "Gestor de herramientas web con categorías personalizables, tres modos de visualización y búsqueda en tiempo real. Incluye autenticación completa y almacenamiento en la nube."
             },
             "cityinsight": {
-                "description": "🏆 1er Puesto OA6 University Deusto. Plataforma inteligente con IA generativa para mejorar la calidad de vida ciudadana, detectando problemas y ofreciendo soluciones rápidas a los gobiernos."
+                "description": "Ganador de la fase Deusto de OA6 for University (IBM Consulting) y finalista nacional. Plataforma con IA generativa que recoge las incidencias y propuestas de la ciudadanía, detecta los problemas que más se repiten y propone soluciones concretas a los ayuntamientos."
             },
             "fintek": {
                 "description": "Aplicación de finanzas personales para gestionar cuentas, movimientos y presupuestos. Versión 2.0 con autenticación mediante Google OAuth (Supabase Auth), instalable como PWA."
@@ -129,24 +141,23 @@
             },
             "pinfluence": {
                 "description": "Clon de Pinterest con funcionalidad completa: visualización de fotos, descarga, favoritos, búsqueda avanzada y modo oscuro. Utiliza la API de Unsplash."
-            },
-            "gasolineras": {
-                "description": "Consulta precios de gasolineras en España en tiempo real. Incluye ordenamiento por precio, búsqueda de estaciones y múltiples filtros para refinar resultados."
-            },
-            "galeria-arte": {
-                "description": "Plataforma web para explorar colecciones de arte, cuadros y artistas. Incluye sistema de gestión completo con Django y diseño responsive."
-            },
-            "skin-care-routine": {
-                "description": "Aplicación web para gestionar y seguir rutinas de cuidado de la piel. Permite a los usuarios registrar productos, realizar un seguimiento de su uso y obtener recomendaciones personalizadas."
             }
         },
         "competition": {
             "heading": "Concursos y reconocimientos",
             "title": "OA6 for University (3.ª edición) · IBM Consulting",
-            "organizer": "Ganadores de la fase Deusto y finalistas · Feb - Jun 2025",
-            "description": "Iniciativa de emprendimiento e innovación de IBM Consulting que reúne a talento universitario de toda España para afrontar retos sociales con IA generativa y datos. Ganamos la fase de la Universidad de Deusto (y la Liga Deusto) y participamos en la final nacional presentando CityInsight: una herramienta que acerca la voz de la ciudadanía a los ayuntamientos y les ofrece soluciones reales basadas en IA generativa y datos. Meses de trabajo en equipo con mentoría de profesionales de IBM (Lean Canvas, Business Case, Design Thinking).",
-            "photoAlt": "Final de OA6 for University"
-        }
+            "organizer": "Ganadores de la fase Deusto · Finalistas nacionales · Feb - Jun 2025",
+            "description": "OA6 for University es el programa de innovación de IBM Consulting que reta a equipos universitarios de toda España a resolver problemas sociales reales con IA generativa y datos. Durante cinco meses diseñamos CityInsight: una plataforma que recoge lo que la ciudadanía reporta (incidencias, quejas y propuestas), lo analiza con IA generativa y lo convierte en información accionable y soluciones concretas para los ayuntamientos. Pasamos de una idea a un producto defendible: validamos el problema con usuarios, construimos el modelo de negocio y presentamos el proyecto ante el jurado de IBM en la final nacional.",
+            "photoAlt": "Final de OA6 for University",
+            "highlights": [
+                "Ganadores de la fase Universidad de Deusto y de la Liga Deusto",
+                "Finalistas en la final nacional de IBM Consulting",
+                "Cinco meses de mentoría con profesionales de IBM",
+                "Design Thinking, Lean Canvas, Business Case y Kanban"
+            ]
+        },
+        "thesisGrade": "Trabajo de Fin de Grado · Nota 9.9 / 10",
+        "more": "Más proyectos"
     },
     "certifications": {
         "title": "Certificados y logros",
@@ -154,6 +165,10 @@
         "credentialId": "ID de la credencial",
         "viewCredential": "Ver credencial",
         "items": {
+            "claude-101": {
+                "title": "Claude 101",
+                "description": "Curso de Anthropic sobre cómo trabajar con Claude: buenas prácticas de prompting y uso de la IA en tareas del día a día."
+            },
             "ai-intro": {
                 "title": "Introduction to Artificial Intelligence"
             },
@@ -172,13 +187,14 @@
         }
     },
     "contact": {
-        "title": "Contacto",
-        "description": "¿Hablamos? Estoy disponible para nuevos proyectos y oportunidades",
+        "title": "Hablemos",
+        "description": "Estoy abierto a nuevos proyectos y oportunidades. Escríbeme y te respondo pronto.",
         "downloadCV": "Descargar CV",
         "email": "Email",
         "github": "GitHub",
         "linkedin": "LinkedIn",
-        "copied": "¡Copiado!"
+        "copied": "¡Copiado!",
+        "copy": "Copiar email"
     },
     "footer": {
         "rights": "Todos los derechos reservados",
@@ -192,5 +208,31 @@
         "whatsapp": "Compartir en WhatsApp",
         "copy": "Copiar enlace",
         "text": "Portfolio de Iker Alvis Veloso"
+    },
+    "intro": {
+        "title": "Sobre mí",
+        "statement": "Diseño y desarrollo interfaces claras y accesibles en portales Liferay con React y TypeScript. Recién graduado en Ingeniería Informática, he trabajado con metodologías ágiles en proyectos en equipo.",
+        "facts": [
+            {
+                "label": "Base",
+                "value": "Bilbao, Bizkaia"
+            },
+            {
+                "label": "Ahora",
+                "value": "Liferay Frontend Developer en Ayesa Digital"
+            },
+            {
+                "label": "Formación",
+                "value": "Ingeniería Informática, Universidad de Deusto"
+            },
+            {
+                "label": "TFG",
+                "value": "TankGo · 9.9 / 10"
+            },
+            {
+                "label": "Idiomas",
+                "value": "Español, inglés B2 y euskera B2"
+            }
+        ]
     }
 }
