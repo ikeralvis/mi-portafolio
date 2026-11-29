@@ -230,7 +230,14 @@ Last audit: 2026-11-29, both themes, automated checks in the browser plus manual
 Vercel builds every push to `master` (`pnpm build`). Domains:
 
 - `ikeralvis.vercel.app`: production.
-- `ikeralvis-dev.vercel.app`: old domain, redirects to production. Set the redirect to **308 (permanent)** in Vercel → Project → Settings → Domains so search engines transfer it; it is currently 307 (temporary).
+- `ikeralvis-dev.vercel.app`: old domain, redirects to production. The redirect must be **301 (permanent)** (Vercel → Project → Settings → Domains), which is what Search Console's Change of address tool asks for.
+
+### Moving Search Console to the new URL
+
+1. Vercel: set the old domain's redirect to 301.
+2. Search Console → Add property → **URL prefix** `https://ikeralvis.vercel.app/` (a Domain property is not possible: `vercel.app` DNS is not ours) → verify with the HTML tag. The tag lives in `verification.google` in `[locale]/layout.tsx`; if Google shows a different token, add it there (it accepts an array) and deploy.
+3. Old property `https://ikeralvis-dev.vercel.app/` → Settings → **Change of address** → pick the new property → validate → confirm. Do it soon: the old property's HTML-tag verification can lapse now that the old domain only redirects.
+4. New property → Sitemaps → submit `sitemap.xml`.
 
 ## 10. Maintenance checklist
 
