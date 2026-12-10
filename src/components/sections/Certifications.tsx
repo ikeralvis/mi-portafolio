@@ -22,15 +22,15 @@ export default function Certifications() {
         </Reveal>
       </div>
 
-      <ul className="mt-14 grid gap-4 md:grid-cols-2">
+      <ul className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2">
         {portfolioData.certifications.map((cert, i) => {
           const description = t.has(`items.${cert.id}.description`) ? t(`items.${cert.id}.description`) : null;
           const Tag = cert.url ? 'a' : 'div';
           return (
-            <Reveal as="li" key={cert.id} order={i % 2} className={i === 0 ? 'md:col-span-2' : ''}>
+            <Reveal as="li" key={cert.id} order={i % 2} className={`min-w-0 ${i === 0 ? 'md:col-span-2' : ''}`}>
               <Tag
                 {...(cert.url ? { href: cert.url, target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="group flex h-full items-start gap-5 bg-paper-2 p-6 transition-colors duration-300 hover:bg-paper-3 md:p-8"
+                className="group flex h-full items-start gap-4 bg-paper-2 p-5 sm:gap-5 sm:p-6 transition-colors duration-300 hover:bg-paper-3 md:p-8"
               >
                 {cert.logo && (
                   <div className="h-14 w-14 shrink-0 bg-white p-2.5">
